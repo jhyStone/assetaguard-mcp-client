@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assetaguard-mcp-client"
+version = "0.1.0"
+description = "Read-only MCP stdio bridge client and 32-tool schema catalog for AssetaGuard UHF RFID fixed asset management (licensed on-premises deployments)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "Hubei Sangrong Information Technology Co., Ltd." }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "asset-management",
+  "fixed-assets",
+  "rfid",
+  "uhf-rfid",
+  "inventory",
+  "read-only",
+  "assetaguard"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+  "httpx>=0.27.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+
+[project.scripts]
+assetaguard-mcp = "assetaguard_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://assetaguard.com"
+Documentation = "https://assetaguard.com/en-US/guides/ai-powered-rfid-asset-management"
+Pricing = "https://assetaguard.com/pricing"
+Repository = "https://github.com/jhyStone/assetaguard-mcp-client"
+Upstream = "https://github.com/jhyStone/AssetaGuard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+assetaguard_mcp = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

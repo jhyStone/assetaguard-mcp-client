@@ -1,0 +1,1079 @@
+{
+  "product": "AssetaGuard",
+  "publisher": "Hubei Sangrong Information Technology Co., Ltd. (湖北桑融信息技术有限公司)",
+  "website": "https://assetaguard.com",
+  "protocol": "Model Context Protocol (MCP)",
+  "access_mode": "read-only",
+  "availability": "Licensed on-premises Docker deployments (excluded from shared cloud SaaS plans)",
+  "generated_at": "2026-12-21",
+  "tool_count": 32,
+  "paged_guarded_count": 18,
+  "unpaged_count": 14,
+  "tools": [
+    {
+      "name": "list_assets",
+      "domain": "assets",
+      "permission_group": "Integration.Read.Assets",
+      "endpoint_key_ref": "Assets",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询资产(只读)。支持关键字、部门、房间、公司、资产分类、资产类别和出租状态过滤。返回资产分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "departmentId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "roomId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "companyId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "assetClass",
+          "type": "AssetClass?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "categoryId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "onExternalLease",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_asset",
+      "domain": "assets",
+      "permission_group": "Integration.Read.Assets",
+      "endpoint_key_ref": "Assets",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按资产 Id(GUID)取单个资产详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "get_asset_by_code",
+      "domain": "assets",
+      "permission_group": "Integration.Read.Assets",
+      "endpoint_key_ref": "Assets",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按资产编码取单个资产详情(只读)。",
+      "parameters": [
+        {
+          "name": "assetCode",
+          "type": "string",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "get_asset_by_epc",
+      "domain": "assets",
+      "permission_group": "Integration.Read.Assets",
+      "endpoint_key_ref": "Assets",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按 RFID EPC 编码取单个资产详情(只读)。",
+      "parameters": [
+        {
+          "name": "epcCode",
+          "type": "string",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_companies",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataCompanies",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询公司列表(只读)。支持关键字、是否启用过滤。返回公司分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "isActive",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_departments",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataDepartments",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询部门列表(只读)。支持关键字、是否启用过滤。返回部门分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "isActive",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_rooms",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataRooms",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询位置/房间列表(只读)。支持关键字、部门、房间类型、是否启用过滤。返回房间分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "departmentId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "roomType",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "isActive",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "lookup_rooms",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataRoomLookup",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "房间快查(Lookup,只读)。按关键字返回房间精简列表,用于前端选择器或 AI 辅助定位。无分页守卫。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_users",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataUsers",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询用户列表(只读)。支持关键字过滤、公司、部门、是否启用过滤。返回用户分页列表。",
+      "parameters": [
+        {
+          "name": "filter",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "isActive",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "companyId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "departmentId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_dictionaries",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataDictionaries",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "查询系统字典数据(只读)。types 为逗号分隔的字典类型名,留空返回全部。支持类型:asset-status / asset-health-status / asset-type / asset-class / asset-source-type / lending-status / room-type / transfer-status / transfer-type。",
+      "parameters": [
+        {
+          "name": "types",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_asset_categories",
+      "domain": "master_data",
+      "permission_group": "Integration.Read.MasterData",
+      "endpoint_key_ref": "MasterDataAssetCategories",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "查询启用中的资产类别主数据(只读)，用于解析资产的 categoryId/categoryName。",
+      "parameters": []
+    },
+    {
+      "name": "list_procurements",
+      "domain": "procurements",
+      "permission_group": "Integration.Read.Procurements",
+      "endpoint_key_ref": "Procurements",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询采购申请(只读)。支持申请编号、标题、部门过滤。返回采购申请分页列表。",
+      "parameters": [
+        {
+          "name": "requestCode",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "title",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "departmentId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_procurement",
+      "domain": "procurements",
+      "permission_group": "Integration.Read.Procurements",
+      "endpoint_key_ref": "Procurements",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按采购申请 Id(GUID)取单个采购申请详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_asset_transfers",
+      "domain": "transfers",
+      "permission_group": "Integration.Read.Transfers",
+      "endpoint_key_ref": "AssetTransfers",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询资产调拨记录(只读)。支持关键字、资产、源房间、目标房间过滤。返回调拨分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "assetId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "sourceRoomId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "targetRoomId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_asset_transfer",
+      "domain": "transfers",
+      "permission_group": "Integration.Read.Transfers",
+      "endpoint_key_ref": "AssetTransfers",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按调拨记录 Id(GUID)取单个资产调拨详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_asset_lendings",
+      "domain": "lendings",
+      "permission_group": "Integration.Read.Lendings",
+      "endpoint_key_ref": "AssetLendings",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询资产借用记录(只读)。支持关键字、资产、借用人过滤。返回借用分页列表。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "assetId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "borrowerId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_asset_lending",
+      "domain": "lendings",
+      "permission_group": "Integration.Read.Lendings",
+      "endpoint_key_ref": "AssetLendings",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按借用记录 Id(GUID)取单个资产借用详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_inventory_tasks",
+      "domain": "inventory",
+      "permission_group": "Integration.Read.Inventory",
+      "endpoint_key_ref": "InventoryTasks",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询盘点任务(只读)。支持任务编号、名称、房间过滤。返回盘点任务分页列表。",
+      "parameters": [
+        {
+          "name": "taskCode",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "taskName",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "roomId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_inventory_task",
+      "domain": "inventory",
+      "permission_group": "Integration.Read.Inventory",
+      "endpoint_key_ref": "InventoryTasks",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按盘点任务 Id(GUID)取单个盘点任务详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "get_inventory_task_records",
+      "domain": "inventory",
+      "permission_group": "Integration.Read.Inventory",
+      "endpoint_key_ref": "InventoryTaskRecords",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询指定盘点任务的盘点明细记录(只读)。taskId 必填。",
+      "parameters": [
+        {
+          "name": "taskId",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "assetId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_rental_vouchers",
+      "domain": "rental_vouchers",
+      "permission_group": "Integration.Read.RentalVouchers",
+      "endpoint_key_ref": "RentalVouchers",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询租赁凭证(只读)。支持日期范围过滤。返回租赁凭证分页列表。",
+      "parameters": [
+        {
+          "name": "startDate",
+          "type": "DateTime?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "endDate",
+          "type": "DateTime?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_depreciation_periods",
+      "domain": "depreciation",
+      "permission_group": "Integration.Read.Depreciation",
+      "endpoint_key_ref": "DepreciationPeriods",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询折旧计提期(只读)。返回折旧期分页列表。",
+      "parameters": [
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_maintenance_tasks",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceTasks",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询计划性维保任务(只读)。",
+      "parameters": [
+        {
+          "name": "filter",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "status",
+          "type": "MaintenanceTaskStatus?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "teamId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "isOverdue",
+          "type": "bool?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_maintenance_task",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceTasks",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按 Id 查询计划性维保任务详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_maintenance_anomalies",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceAnomalies",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询维保异常(只读)。",
+      "parameters": [
+        {
+          "name": "status",
+          "type": "MaintenanceAnomalyStatus?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "severity",
+          "type": "MaintenanceSeverity?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "taskId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "assetId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_maintenance_anomaly",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceAnomalies",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按 Id 查询维保异常详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_maintenance_repairs",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceRepairs",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询故障报修/维修记录(只读)。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "status",
+          "type": "MaintenanceStatus?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "assetId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_maintenance_repair",
+      "domain": "maintenance",
+      "permission_group": "Integration.Read.Maintenance",
+      "endpoint_key_ref": "MaintenanceRepairs",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按 Id 查询故障报修/维修详情(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_material_items",
+      "domain": "materials",
+      "permission_group": "Integration.Read.Materials",
+      "endpoint_key_ref": "MaterialItems",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询物资档案与当前库存(只读)。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "get_material_item",
+      "domain": "materials",
+      "permission_group": "Integration.Read.Materials",
+      "endpoint_key_ref": "MaterialItems",
+      "read_only": true,
+      "paged_guarded": false,
+      "description_zh": "按 Id 查询单个物资档案(只读)。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "Guid",
+          "nullable": false,
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "list_material_inbound_records",
+      "domain": "materials",
+      "permission_group": "Integration.Read.Materials",
+      "endpoint_key_ref": "MaterialInboundRecords",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询物资入库与回收入库流水(只读)。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "itemId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    },
+    {
+      "name": "list_material_outbound_records",
+      "domain": "materials",
+      "permission_group": "Integration.Read.Materials",
+      "endpoint_key_ref": "MaterialOutboundRecords",
+      "read_only": true,
+      "paged_guarded": true,
+      "description_zh": "分页查询物资出库与领用流水(只读)。",
+      "parameters": [
+        {
+          "name": "keyword",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "itemId",
+          "type": "Guid?",
+          "nullable": true,
+          "default": "null"
+        },
+        {
+          "name": "skipCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "maxResultCount",
+          "type": "int",
+          "nullable": true,
+          "default": "20"
+        },
+        {
+          "name": "sorting",
+          "type": "string?",
+          "nullable": true,
+          "default": "null"
+        }
+      ]
+    }
+  ]
+}
