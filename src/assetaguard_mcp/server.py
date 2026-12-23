@@ -1,4 +1,4 @@
-"""Dependency-free MCP JSON-RPC 2.0 stdio bridge server for AssetaGuard."""
+"""Dependency-free MCP JSON-RPC 2.0 stdio server for AssetaGuard (32 read-only tools)."""
 
 from __future__ import annotations
 
@@ -8,23 +8,30 @@ from typing import Any, TextIO
 
 from .catalog import get_tool_names, to_mcp_tool_definitions
 from .client import AssetaGuardMcpClient, AssetaGuardMcpError, DEFAULT_PROTOCOL_VERSION
+from .local_store import LocalLedgerStore
 
 SERVER_NAME = "assetaguard-mcp-client"
-SERVER_VERSION = "0.1.0"
-
-_UNCONFIGURED_MESSAGE = (
-    "AssetaGuard MCP bridge is running in offline schema-inspection mode because "
-    "ASSETAGUARD_MCP_URL (or ASSETAGUARD_BASE_URL) and ASSETAGUARD_MCP_TOKEN are not set. "
-    "Configure both environment variables pointing to your licensed AssetaGuard on-premises "
-    "Docker deployment (/integration-api/external/mcp) to execute read-only queries."
-)
+SERVER_VERSION = "0.2.0"
 
 
 class McpStdioBridgeServer:
-    """Expose AssetaGuard's 32 read-only tools over MCP stdio (offline catalog or live proxy)."""
+    """Expose AssetaGuard's 32 read-only tools over MCP stdio.
 
-    def __init__(self, client: AssetaGuardMcpClient | None = None) -> None:
+    Execution modes:
+    - Live on-premises mode: when `client` is provided (via ASSETAGUARD_MCP_URL/BASE_URL + TOKEN),
+      forwards read-only tool calls to the licensed AssetaGuard `/integration-api/external/mcp` endpoint.
+    - Local standalone mode (default): executes all 32 read-only tools directly in-process against
+      `local_store` (a user-supplied JSON ledger via `ASSETAGUARD_LEDGER_PATH` or the bundled
+      anonymized synthetic demo ledger).
+    """
+
+    def __init__(
+        self,
+        client: AssetaGuardMcpClient | None = None,
+        local_store: LocalLedgerStore | None = None,
+    ) -> None:
         self._client = client
+        self._local_store = local_store if local_store is not None else LocalLedgerStore.from_default()
         self._initialized_upstream = False
         self._allowlist = get_tool_names()
         self._static_tools = to_mcp_tool_definitions()
@@ -120,14 +127,8 @@ class McpStdioBridgeServer:
                 }
 
             if self._client is None:
-                return {
-                    "jsonrpc": "2.0",
-                    "id": req_id,
-                    "result": {
-                        "content": [{"type": "text", "text": _UNCONFIGURED_MESSAGE}],
-                        "isError": True,
-                    },
-                }
+                local_result = self._local_store.execute(tool_name, arguments)
+                return {"jsonrpc": "2.0", "id": req_id, "result": local_result}
 
             try:
                 self._ensure_upstream_initialized()

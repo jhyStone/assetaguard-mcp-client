@@ -1,0 +1,413 @@
+{
+  "dataset_meta": {
+    "mode": "synthetic_demo_ledger",
+    "note": "Anonymized synthetic demonstration dataset bundled with assetaguard-mcp-client for local offline testing and MCP inspection. Not real customer data.",
+    "schema_version": "0.2.0"
+  },
+  "companies": [
+    {
+      "id": "11111111-1111-4111-8111-111111111101",
+      "code": "COMP-HQ",
+      "name": "Demo Manufacturing & Studio Group",
+      "isActive": true
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111102",
+      "code": "COMP-SOUTH",
+      "name": "Demo South Logistics Branch",
+      "isActive": true
+    }
+  ],
+  "departments": [
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "code": "DEPT-IT",
+      "name": "IT & Digital Operations",
+      "isActive": true
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "code": "DEPT-MFG",
+      "name": "Workshop & Tooling",
+      "isActive": true
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222203",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "code": "DEPT-STUDIO",
+      "name": "Media & Livestream Studio",
+      "isActive": true
+    }
+  ],
+  "rooms": [
+    {
+      "id": "33333333-3333-4333-8333-333333333301",
+      "departmentId": "22222222-2222-4222-8222-222222222201",
+      "code": "RM-IT-101",
+      "name": "Building A - IT Equipment Room",
+      "roomType": "Storage",
+      "isActive": true
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "departmentId": "22222222-2222-4222-8222-222222222202",
+      "code": "RM-WS-03",
+      "name": "Workshop 3 - Precision Tool Cage",
+      "roomType": "Workshop",
+      "isActive": true
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333303",
+      "departmentId": "22222222-2222-4222-8222-222222222203",
+      "code": "RM-ST-02",
+      "name": "Studio B - Camera & Lighting Gear Room",
+      "roomType": "Studio",
+      "isActive": true
+    }
+  ],
+  "users": [
+    {
+      "id": "44444444-4444-4444-8444-444444444401",
+      "userName": "alice.chen",
+      "name": "Alice Chen",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222201",
+      "isActive": true
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444402",
+      "userName": "bob.lin",
+      "name": "Bob Lin",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222202",
+      "isActive": true
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444403",
+      "userName": "claire.wu",
+      "name": "Claire Wu",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222203",
+      "isActive": true
+    }
+  ],
+  "asset_categories": [
+    {
+      "id": "55555555-5555-4555-8555-555555555501",
+      "code": "CAT-IT",
+      "name": "IT Workstations & Laptops",
+      "isActive": true
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555502",
+      "code": "CAT-TOOL",
+      "name": "Industrial Tooling & Gauges",
+      "isActive": true
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555503",
+      "code": "CAT-MEDIA",
+      "name": "Cameras & Studio Lighting",
+      "isActive": true
+    }
+  ],
+  "dictionaries": {
+    "asset-status": [
+      {"code": "Idle", "label": "In Storage"},
+      {"code": "InUse", "label": "In Use"},
+      {"code": "LentOut", "label": "Lent Out"},
+      {"code": "UnderRepair", "label": "Under Repair"},
+      {"code": "ExternalLease", "label": "On External Lease"},
+      {"code": "Scrapped", "label": "Scrapped"}
+    ],
+    "asset-health-status": [
+      {"code": "Normal", "label": "Normal"},
+      {"code": "Warning", "label": "Maintenance Due"},
+      {"code": "Faulty", "label": "Faulty"}
+    ],
+    "asset-type": [
+      {"code": "Electronics", "label": "Electronic Equipment"},
+      {"code": "Machinery", "label": "Machinery & Tooling"},
+      {"code": "StudioGear", "label": "Audio-Visual Gear"}
+    ],
+    "asset-class": [
+      {"code": "Standard", "label": "Standard Fixed Asset"},
+      {"code": "Light", "label": "Light Asset"}
+    ],
+    "asset-source-type": [
+      {"code": "Purchase", "label": "Purchased"},
+      {"code": "LeasedIn", "label": "Leased In"}
+    ],
+    "lending-status": [
+      {"code": "Active", "label": "Active"},
+      {"code": "Overdue", "label": "Overdue"},
+      {"code": "Returned", "label": "Returned"}
+    ],
+    "room-type": [
+      {"code": "Storage", "label": "Equipment Room"},
+      {"code": "Workshop", "label": "Factory Workshop"},
+      {"code": "Studio", "label": "Broadcast Studio"}
+    ],
+    "transfer-status": [
+      {"code": "PendingApproval", "label": "Pending Approval"},
+      {"code": "Completed", "label": "Completed"}
+    ],
+    "transfer-type": [
+      {"code": "RoomMove", "label": "Cross-Room Transfer"},
+      {"code": "DepartmentMove", "label": "Cross-Department Transfer"}
+    ]
+  },
+  "assets": [
+    {
+      "id": "66666666-6666-4666-8666-666666666601",
+      "assetCode": "AS-2026-0001",
+      "epcCode": "E28011700000020A1B2C0001",
+      "name": "Mobile Workstation Pro 16",
+      "categoryId": "55555555-5555-4555-8555-555555555501",
+      "categoryName": "IT Workstations & Laptops",
+      "assetClass": "Standard",
+      "status": "InUse",
+      "healthStatus": "Normal",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222201",
+      "roomId": "33333333-3333-4333-8333-333333333301",
+      "custodianUserId": "44444444-4444-4444-8444-444444444401",
+      "custodianName": "Alice Chen",
+      "onExternalLease": false,
+      "originalValue": 14800.0,
+      "purchaseDate": "2025-04-15"
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666602",
+      "assetCode": "AS-2026-0002",
+      "epcCode": "E28011700000020A1B2C0002",
+      "name": "CNC Torque Calibration Fixture",
+      "categoryId": "55555555-5555-4555-8555-555555555502",
+      "categoryName": "Industrial Tooling & Gauges",
+      "assetClass": "Standard",
+      "status": "UnderRepair",
+      "healthStatus": "Faulty",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222202",
+      "roomId": "33333333-3333-4333-8333-333333333302",
+      "custodianUserId": "44444444-4444-4444-8444-444444444402",
+      "custodianName": "Bob Lin",
+      "onExternalLease": false,
+      "originalValue": 26500.0,
+      "purchaseDate": "2024-11-10"
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666603",
+      "assetCode": "AS-2026-0003",
+      "epcCode": "E28011700000020A1B2C0003",
+      "name": "4K Cinema Camera Kit #03",
+      "categoryId": "55555555-5555-4555-8555-555555555503",
+      "categoryName": "Cameras & Studio Lighting",
+      "assetClass": "Standard",
+      "status": "ExternalLease",
+      "healthStatus": "Normal",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222203",
+      "roomId": "33333333-3333-4333-8333-333333333303",
+      "custodianUserId": "44444444-4444-4444-8444-444444444403",
+      "custodianName": "Claire Wu",
+      "onExternalLease": true,
+      "originalValue": 32000.0,
+      "purchaseDate": "2025-08-20"
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666604",
+      "assetCode": "AS-2026-0004",
+      "epcCode": "E28011700000020A1B2C0004",
+      "name": "Portable LED Key Light 300W",
+      "categoryId": "55555555-5555-4555-8555-555555555503",
+      "categoryName": "Cameras & Studio Lighting",
+      "assetClass": "Light",
+      "status": "LentOut",
+      "healthStatus": "Normal",
+      "companyId": "11111111-1111-4111-8111-111111111101",
+      "departmentId": "22222222-2222-4222-8222-222222222203",
+      "roomId": "33333333-3333-4333-8333-333333333303",
+      "custodianUserId": "44444444-4444-4444-8444-444444444403",
+      "custodianName": "Claire Wu",
+      "onExternalLease": false,
+      "originalValue": 2400.0,
+      "purchaseDate": "2026-01-12"
+    }
+  ],
+  "procurements": [
+    {
+      "id": "77777777-7777-4777-8777-777777777701",
+      "requestCode": "PR-2026-0101",
+      "title": "Q4 Anti-Metal UHF Tags & Replacement Workstations",
+      "departmentId": "22222222-2222-4222-8222-222222222201",
+      "status": "Approved",
+      "estimatedAmount": 28400.0,
+      "createdAt": "2026-11-05T09:30:00Z"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "88888888-8888-4888-8888-888888888801",
+      "transferCode": "TR-2026-0201",
+      "assetId": "66666666-6666-4666-8666-666666666601",
+      "assetCode": "AS-2026-0001",
+      "sourceRoomId": "33333333-3333-4333-8333-333333333301",
+      "targetRoomId": "33333333-3333-4333-8333-333333333303",
+      "status": "Completed",
+      "reason": "Temporary edit suite reassignment",
+      "transferredAt": "2026-11-18T14:15:00Z"
+    }
+  ],
+  "lendings": [
+    {
+      "id": "99999999-9999-4999-8999-999999999901",
+      "lendingCode": "LN-2026-0301",
+      "assetId": "66666666-6666-4666-8666-666666666604",
+      "assetCode": "AS-2026-0004",
+      "borrowerId": "44444444-4444-4444-8444-444444444401",
+      "borrowerName": "Alice Chen",
+      "status": "Overdue",
+      "lentAt": "2026-12-01T10:00:00Z",
+      "expectedReturnDate": "2026-12-10"
+    }
+  ],
+  "inventory_tasks": [
+    {
+      "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+      "taskCode": "INV-2026-12-W3",
+      "taskName": "December Full UHF RFID Cycle Count - Studio & IT",
+      "roomId": "33333333-3333-4333-8333-333333333303",
+      "status": "InReview",
+      "expectedCount": 2,
+      "countedCount": 1,
+      "missingCount": 1,
+      "createdAt": "2026-12-15T08:00:00Z"
+    }
+  ],
+  "inventory_task_records": [
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01",
+      "taskId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+      "assetId": "66666666-6666-4666-8666-666666666603",
+      "assetCode": "AS-2026-0003",
+      "epcCode": "E28011700000020A1B2C0003",
+      "scanStatus": "Normal",
+      "scannedAt": "2026-12-15T08:22:10Z",
+      "offlineSynced": true
+    },
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02",
+      "taskId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+      "assetId": "66666666-6666-4666-8666-666666666604",
+      "assetCode": "AS-2026-0004",
+      "epcCode": "E28011700000020A1B2C0004",
+      "scanStatus": "UnscannedPendingReview",
+      "scannedAt": null,
+      "offlineSynced": true
+    }
+  ],
+  "rental_vouchers": [
+    {
+      "id": "cccccccc-cccc-4ccc-8ccc-cccccccccc01",
+      "voucherCode": "RV-2026-0401",
+      "lesseeName": "Demo Partner Production Co.",
+      "assetId": "66666666-6666-4666-8666-666666666603",
+      "voucherDate": "2026-12-05T00:00:00Z",
+      "amount": 3600.0,
+      "status": "Active"
+    }
+  ],
+  "depreciation_periods": [
+    {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddd01",
+      "periodCode": "2026-11",
+      "method": "StraightLine",
+      "status": "Posted",
+      "totalDepreciationAmount": 1245.5,
+      "assetCount": 4
+    },
+    {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddd02",
+      "periodCode": "2026-12",
+      "method": "StraightLine",
+      "status": "Preview",
+      "totalDepreciationAmount": 1245.5,
+      "assetCount": 4
+    }
+  ],
+  "maintenance_tasks": [
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee01",
+      "taskCode": "MT-2026-0501",
+      "title": "Quarterly Torque Calibration Inspection",
+      "assetId": "66666666-6666-4666-8666-666666666602",
+      "teamId": "22222222-2222-4222-8222-222222222202",
+      "status": "InProgress",
+      "isOverdue": true,
+      "dueDate": "2026-12-10"
+    }
+  ],
+  "maintenance_anomalies": [
+    {
+      "id": "ffffffff-ffff-4fff-8fff-ffffffffff01",
+      "anomalyCode": "MA-2026-0601",
+      "taskId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee01",
+      "assetId": "66666666-6666-4666-8666-666666666602",
+      "severity": "High",
+      "status": "Open",
+      "description": "Torque drift exceeded calibration tolerance during routine check"
+    }
+  ],
+  "maintenance_repairs": [
+    {
+      "id": "12121212-1212-4121-8121-121212121201",
+      "repairCode": "MR-2026-0701",
+      "assetId": "66666666-6666-4666-8666-666666666602",
+      "status": "InRepair",
+      "summary": "Replace strain-gauge sensor module and recalibrate",
+      "reportedAt": "2026-12-12T11:00:00Z"
+    }
+  ],
+  "material_items": [
+    {
+      "id": "13131313-1313-4131-8131-131313131301",
+      "skuCode": "MAT-TAG-AM50",
+      "name": "Flexible Anti-Metal UHF RFID Label (50x25mm)",
+      "unit": "pcs",
+      "currentStock": 420,
+      "safetyStock": 100
+    },
+    {
+      "id": "13131313-1313-4131-8131-131313131302",
+      "skuCode": "MAT-RIBBON-110",
+      "name": "Resin Thermal Transfer Ribbon 110mm",
+      "unit": "roll",
+      "currentStock": 18,
+      "safetyStock": 5
+    }
+  ],
+  "material_inbound_records": [
+    {
+      "id": "14141414-1414-4141-8141-141414141401",
+      "recordCode": "MIN-2026-0801",
+      "itemId": "13131313-1313-4131-8131-131313131301",
+      "itemName": "Flexible Anti-Metal UHF RFID Label (50x25mm)",
+      "quantity": 500,
+      "recordedAt": "2026-11-20T10:00:00Z"
+    }
+  ],
+  "material_outbound_records": [
+    {
+      "id": "15151515-1515-4151-8151-151515151501",
+      "recordCode": "MOUT-2026-0901",
+      "itemId": "13131313-1313-4131-8131-131313131301",
+      "itemName": "Flexible Anti-Metal UHF RFID Label (50x25mm)",
+      "quantity": 80,
+      "recipientName": "Bob Lin",
+      "recordedAt": "2026-12-03T15:30:00Z"
+    }
+  ]
+}

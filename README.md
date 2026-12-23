@@ -1,6 +1,8 @@
 # assetaguard-mcp-client
 
-Official MIT-licensed **read-only Model Context Protocol (MCP) stdio-to-HTTP bridge client and 32-tool schema catalog** for **AssetaGuard** UHF RFID fixed asset management software.
+Open-source (MIT) **runnable 32-tool read-only Model Context Protocol (MCP) server** for **AssetaGuard** UHF RFID fixed asset management.
+
+Run all **32 strictly read-only asset & inventory MCP tools** locally out of the box—against either a **bundled synthetic demonstration ledger** or your own **local JSON ledger snapshot (`ASSETAGUARD_LEDGER_PATH`)**—or connect the same server to a licensed **AssetaGuard on-premises Docker deployment** (`/integration-api/external/mcp`).
 
 > **Website**: https://assetaguard.com | **Pricing**: https://assetaguard.com/pricing | **14-Day Trial**: https://assetaguard.com/trial
 > **Publisher**: Hubei Sangrong Information Technology Co., Ltd. (湖北桑融信息技术有限公司)
@@ -8,35 +10,48 @@ Official MIT-licensed **read-only Model Context Protocol (MCP) stdio-to-HTTP bri
 
 ---
 
-## What This Package Is (and Is Not)
+## Three Execution Modes
 
-- **Included (MIT open source)**:
-  - A lightweight stdio-to-Streamable-HTTP MCP bridge (`assetaguard-mcp`) so desktop MCP clients (Claude Desktop, Cursor, Windsurf, custom agents) can connect over `stdio` to a customer's licensed on-premises AssetaGuard `/integration-api/external/mcp` endpoint.
-  - The complete static schema catalog of all **32 strictly read-only MCP tools** (18 paged-guarded, 11 single-item `get_*`, 3 lightweight unpaged lookups) across 10 tool groups / 9 business domains plus master data.
-  - A client-side allowlist guard that rejects unknown or write-like tool names before any network call.
-  - A health-check & catalog inspection CLI (`assetaguard-mcp health`, `assetaguard-mcp list-tools`).
-- **Not included**:
-  - Zero AssetaGuard backend business source code, zero database credentials, zero hardcoded hosts, and zero write/delete mutations.
+| Mode | Configuration | What It Runs |
+| --- | --- | --- |
+| **1. Bundled Demo Sandbox (Default)** | No env vars required | Executes all **32 read-only MCP tools** locally in-process against the bundled anonymized synthetic RFID asset & consumables ledger (`data/sample_ledger.json`). Ideal for MCP Inspector, Glama container verification, and agent prototyping. |
+| **2. Custom Local JSON Ledger** | `ASSETAGUARD_LEDGER_PATH=/path/to/ledger.json` | Executes all **32 read-only MCP tools** locally against your exported or custom JSON asset ledger (filtering, pagination guards, sorting, EPC/code/GUID lookups) with zero external network calls. |
+| **3. Licensed On-Premises Live Mode** | `ASSETAGUARD_MCP_URL` (or `ASSETAGUARD_BASE_URL`) + `ASSETAGUARD_MCP_TOKEN` | Connects over Streamable HTTP + Bearer auth to a licensed AssetaGuard self-hosted Docker deployment (`/integration-api/external/mcp`) for live enterprise production queries. |
 
-## Availability & Boundaries
+## Security & Operational Boundaries
 
-- **Shared Cloud SaaS** (`CNY 558–2,958/yr`, 50% first-year intro): external REST API / MCP Server is **not** enabled on shared cloud plans.
-- **On-Premises Docker Buyout** (`CNY 9,999` one-time, unlimited assets/SKUs/users): the 32-tool read-only MCP Server is available after licensing (implementation scoped separately).
-- **Read-only guarantee**: all 32 tools are strictly read-only queries (`readOnlyHint: true`, `destructiveHint: false`). State changes remain in human-confirmed UI forms and approval workflows.
-- **Hardware & environment notes**: UHF RFID handheld integration targets SEUIC AUTOID UTouch (Android 8.0+); other models require per-model verification. Domestic Xinchuang OS/DB environments require separate evaluation.
+- **Strictly read-only (`readOnlyHint: true`, `destructiveHint: false`)**: enforces a 32-tool allowlist in every mode and rejects unknown or write/delete tool names fail-closed.
+- **Pagination guard**: all 18 paged list tools clamp `maxResultCount` (`1..100`, default `20`).
+- **Zero secrets & zero proprietary backend code**: ships only the MIT local query engine, synthetic sample dataset, 32-tool JSON schemas, and optional Streamable HTTP adapter.
+- **AssetaGuard deployment availability**: Shared Cloud SaaS plans (`CNY 558–2,958/yr`, 50% first-year intro) do **not** expose external REST/MCP endpoints; the live enterprise MCP endpoint is available on **On-Premises Docker Buyout** (`CNY 9,999` one-time, unlimited assets/SKUs/users; implementation scoped separately).
+- **Hardware & environment notes**: UHF RFID handheld integration targets SEUIC AUTOID UTouch (Android 8.0+); other Android RFID handhelds require per-model verification. Domestic Xinchuang OS/DB environments require separate evaluation.
 
 ---
 
-## Installation
+## Installation & Running
+
+### Pip / PyPI
 
 ```bash
 pip install assetaguard-mcp-client
+assetaguard-mcp
 ```
 
-Or run with Docker:
+### Docker (Runs Locally Out of the Box)
 
 ```bash
 docker build -t assetaguard-mcp-client .
+
+# Default: runs all 32 read-only tools against the bundled synthetic demo ledger
+docker run -i --rm assetaguard-mcp-client
+
+# Optional: mount your own local JSON ledger
+docker run -i --rm \
+  -v /path/to/my-ledger.json:/data/ledger.json:ro \
+  -e ASSETAGUARD_LEDGER_PATH=/data/ledger.json \
+  assetaguard-mcp-client
+
+# Optional: connect to your licensed AssetaGuard on-premises server
 docker run -i --rm \
   -e ASSETAGUARD_MCP_URL="https://<YOUR_ONPREM_HOST>/integration-api/external/mcp" \
   -e ASSETAGUARD_MCP_TOKEN="<YOUR_SCOPED_READONLY_TOKEN>" \
@@ -47,9 +62,21 @@ docker run -i --rm \
 
 ## Quick Start
 
-### 1. Claude Desktop / Cursor MCP Configuration
+### 1. Claude Desktop / Cursor / Windsurf MCP Configuration
 
-Replace `<YOUR_ONPREM_HOST>` and `<YOUR_SCOPED_READONLY_TOKEN>` with your licensed AssetaGuard on-premises endpoint and scoped read-only Bearer token.
+Run immediately in local demo mode (no credentials required):
+
+```json
+{
+  "mcpServers": {
+    "assetaguard-readonly": {
+      "command": "assetaguard-mcp"
+    }
+  }
+}
+```
+
+Or connect to your licensed on-premises AssetaGuard deployment:
 
 ```json
 {
@@ -65,10 +92,6 @@ Replace `<YOUR_ONPREM_HOST>` and `<YOUR_SCOPED_READONLY_TOKEN>` with your licens
 }
 ```
 
-Alternatively, pass `ASSETAGUARD_BASE_URL=https://<YOUR_ONPREM_HOST>` and the bridge automatically appends `/integration-api/external/mcp`.
-
-> **Offline / Inspection Mode**: If `ASSETAGUARD_MCP_URL` or `ASSETAGUARD_MCP_TOKEN` is not set, `assetaguard-mcp` still answers `initialize`, `ping`, and `tools/list` with the 32 static read-only schemas so MCP inspectors can audit the contract safely. Calling `tools/call` without credentials returns a clean `isError: true` configuration prompt.
-
 ### 2. CLI Commands
 
 ```bash
@@ -76,27 +99,18 @@ Alternatively, pass `ASSETAGUARD_BASE_URL=https://<YOUR_ONPREM_HOST>` and the br
 assetaguard-mcp list-tools
 assetaguard-mcp list-tools --json
 
-# Check connectivity and handshake against your on-premises /mcp endpoint
-ASSETAGUARD_MCP_URL="https://<YOUR_ONPREM_HOST>/integration-api/external/mcp" \
-ASSETAGUARD_MCP_TOKEN="<YOUR_SCOPED_READONLY_TOKEN>" \
+# Run health check (reports local demo/file mode or live upstream connectivity)
 assetaguard-mcp health
 ```
 
 ### 3. Python Library Usage
 
 ```python
-from assetaguard_mcp import AssetaGuardMcpClient, load_catalog
+from assetaguard_mcp import LocalLedgerStore, McpStdioBridgeServer
 
-catalog = load_catalog()
-print(catalog["tool_count"])  # 32
-
-with AssetaGuardMcpClient(
-    mcp_url="https://<YOUR_ONPREM_HOST>/integration-api/external/mcp",
-    token="<YOUR_SCOPED_READONLY_TOKEN>",
-) as client:
-    client.initialize()
-    result = client.call_tool("list_asset_categories", {})
-    print(result)
+store = LocalLedgerStore.from_default()
+result = store.execute("get_asset_by_epc", {"epcCode": "E28011700000020A1B2C0001"})
+print(result["content"][0]["text"])
 ```
 
 ---
@@ -121,10 +135,13 @@ with AssetaGuardMcpClient(
 
 ## 中文说明
 
-`assetaguard-mcp-client` 是 **AssetaGuard**（湖北桑融信息技术有限公司独立研发，官网 https://assetaguard.com，独立于海外同名工具 *AssetGuard* / *AssetGuardian* / *AssetTagz*）官方开源（MIT）的 **只读 MCP stdio-to-HTTP 桥接客户端与 32 工具公开契约包**。
+`assetaguard-mcp-client` 是 **AssetaGuard**（湖北桑融信息技术有限公司独立研发，官网 https://assetaguard.com，独立于海外同名工具 *AssetGuard* / *AssetGuardian* / *AssetTagz*）官方开源（MIT）的 **可独立运行的 32 工具只读固定资产 MCP Server**。
 
-- **解决什么问题**：方便 Claude Desktop、Cursor 等仅支持或偏好 `stdio` 模式的桌面 AI 客户端，通过环境变量（`ASSETAGUARD_MCP_URL` 与 `ASSETAGUARD_MCP_TOKEN`）安全转发至客户**已授权的本地私有化 Docker 部署 `/integration-api/external/mcp` 端点**，并提供 `list-tools` 与 `health` 连通自检命令。
-- **安全与边界**：**零商业后端源码、零内置地址或凭据、严格只读（客户端 + 服务端双重白名单拦截非 32 个只读工具）**。云端 SaaS 共享版本不开放外部 REST/MCP；**本地部署买断版（¥9,999 一次买断，不限资产与人数）经授权后开放（实施另报价）**。
+- **三种运行模式**：
+  1. **内置脱敏演示台账模式（默认）**：无需配置任何远程地址或密钥，开箱即可本地真实执行全部 32 个只读工具（支持过滤、分页守卫、按编码/EPC/ID 查询、房间快查等）；
+  2. **自定义本地 JSON 台账模式**：通过 `ASSETAGUARD_LEDGER_PATH` 指向本地导出的 JSON 台账快照，纯本地离线运行全部 32 个只读查询工具；
+  3. **企业本地私有化直连模式**：配置 `ASSETAGUARD_MCP_URL` 与 `ASSETAGUARD_MCP_TOKEN` 后，无缝转发至客户已授权的 AssetaGuard 本地 Docker 部署 `/integration-api/external/mcp` 端点。
+- **安全与版本边界**：零商业后端源码、零内置凭据、严格只读（双侧白名单拦截非 32 工具及写操作）。云端 SaaS 共享版不开放外部 REST/MCP；**本地部署买断版（¥9,999 一次买断，不限资产与人数）经授权后开放（实施另报价）**。
 
 ## License
 

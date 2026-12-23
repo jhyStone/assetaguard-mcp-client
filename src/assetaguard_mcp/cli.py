@@ -9,6 +9,7 @@ from typing import Sequence
 
 from .catalog import list_tools
 from .client import AssetaGuardMcpClient, AssetaGuardMcpError
+from .local_store import LocalLedgerStore
 from .server import McpStdioBridgeServer
 
 
@@ -16,8 +17,8 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="assetaguard-mcp",
         description=(
-            "Read-only MCP stdio bridge client and 32-tool schema catalog for "
-            "AssetaGuard UHF RFID fixed asset management (on-premises deployments)."
+            "Runnable open-source 32-tool read-only MCP server for AssetaGuard UHF RFID "
+            "fixed asset management (local JSON/demo ledger or licensed on-premises adapter)."
         ),
     )
     subparsers = parser.add_subparsers(dest="command")
@@ -68,20 +69,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     if command == "health":
         client = AssetaGuardMcpClient.from_env()
         if client is None:
+            store = LocalLedgerStore.from_default()
             print(
                 json.dumps(
                     {
-                        "ok": False,
-                        "error": (
-                            "Missing ASSETAGUARD_MCP_URL (or ASSETAGUARD_BASE_URL) "
-                            "and/or ASSETAGUARD_MCP_TOKEN."
-                        ),
+                        "ok": True,
+                        "mode": store.source_label,
+                        "tool_count": len(list_tools()),
+                        "read_only": True,
                     },
                     ensure_ascii=False,
-                ),
-                file=sys.stderr,
+                    indent=2,
+                )
             )
-            return 1
+            return 0
         try:
             with client:
                 summary = client.health_check()
