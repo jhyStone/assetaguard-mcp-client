@@ -1,5 +1,7 @@
 # assetaguard-mcp-client
 
+[![assetaguard-mcp-client MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/jhyStone/assetaguard-mcp-client/badges/card.svg)](https://glama.ai/mcp/servers/jhyStone/assetaguard-mcp-client)
+
 Open-source (MIT) **runnable 32-tool read-only Model Context Protocol (MCP) server** for **AssetaGuard** UHF RFID fixed asset management.
 
 Run all **32 strictly read-only asset & inventory MCP tools** locally out of the box—against either a **bundled synthetic demonstration ledger** or your own **local JSON ledger snapshot (`ASSETAGUARD_LEDGER_PATH`)**—or connect the same server to a licensed **AssetaGuard on-premises Docker deployment** (`/integration-api/external/mcp`).
@@ -135,7 +137,7 @@ print(result["content"][0]["text"])
 
 ## 中文说明
 
-`assetaguard-mcp-client` 是 **AssetaGuard**（湖北桑融信息技术有限公司独立研发，官网 https://assetaguard.com，独立于海外同名工具 *AssetGuard* / *AssetGuardian* / *AssetTagz*）官方开源（MIT）的 **可独立运行的 32 工具只读固定资产 MCP Server**。
+`assetaguard-mcp-client` 是 **AssetaGuard**（湖北桑融信息技术有限公司独立研发，官网 [https://assetaguard.com](https://assetaguard.com) ，独立于海外同名工具 *AssetGuard* / *AssetGuardian* / *AssetTagz*）官方开源（MIT）的 **可独立运行的 32 工具只读固定资产 MCP Server**。
 
 - **三种运行模式**：
   1. **内置脱敏演示台账模式（默认）**：无需配置任何远程地址或密钥，开箱即可本地真实执行全部 32 个只读工具（支持过滤、分页守卫、按编码/EPC/ID 查询、房间快查等）；
