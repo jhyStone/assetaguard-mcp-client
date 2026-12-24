@@ -4,6 +4,13 @@
 
 Open-source (MIT) **runnable 32-tool read-only Model Context Protocol (MCP) server** for **AssetaGuard** UHF RFID fixed asset management.
 
+### Try Online on Glama
+
+You can inspect this server before installing it on the [Glama MCP Server listing](https://glama.ai/mcp/servers/jhyStone/assetaguard-mcp-client):
+
+- Browse all 32 read-only tools and check the server's quality and maintenance score
+- Test the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
 Run all **32 strictly read-only asset & inventory MCP tools** locally out of the box—against either a **bundled synthetic demonstration ledger** or your own **local JSON ledger snapshot (`ASSETAGUARD_LEDGER_PATH`)**—or connect the same server to a licensed **AssetaGuard on-premises Docker deployment** (`/integration-api/external/mcp`).
 
 > **Website**: https://assetaguard.com | **Pricing**: https://assetaguard.com/pricing | **14-Day Trial**: https://assetaguard.com/trial
