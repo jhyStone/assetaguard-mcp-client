@@ -87,7 +87,7 @@ def test_stdio_server_local_mode_and_write_guard():
     responses = [json.loads(line) for line in stdout.getvalue().splitlines() if line.strip()]
     assert len(responses) == 5
     assert responses[0]["result"]["serverInfo"]["name"] == "assetaguard-mcp-client"
-    assert responses[0]["result"]["serverInfo"]["version"] == "0.2.0"
+    assert responses[0]["result"]["serverInfo"]["version"] == "0.2.1"
     assert responses[1]["result"] == {}
     assert len(responses[2]["result"]["tools"]) == 32
     assert all(t["annotations"]["readOnlyHint"] is True for t in responses[2]["result"]["tools"])
@@ -172,3 +172,21 @@ def test_cli_list_tools_json_subprocess():
     payload = json.loads(proc.stdout)
     assert payload["tool_count"] == 32
     assert len(payload["tools"]) == 32
+
+
+def test_all_32_tools_have_rich_english_descriptions_and_full_param_docs():
+    from assetaguard_mcp.catalog import to_mcp_tool_definitions
+
+    defs = to_mcp_tool_definitions()
+    assert len(defs) == 32
+    for d in defs:
+        desc = d["description"]
+        assert len(desc) >= 80, f"{d['name']} description too short: {desc}"
+        assert "(只读)" not in desc and "(read-only)" not in desc.lower(), d["name"]
+        props = d["inputSchema"]["properties"]
+        for pname, pschema in props.items():
+            assert pschema.get("description") and len(pschema["description"]) >= 15, f"{d['name']}.{pname} missing description"
+            if pname == "maxResultCount":
+                assert pschema.get("minimum") == 1 and pschema.get("maximum") == 100
+            if pname == "skipCount":
+                assert pschema.get("minimum") == 0

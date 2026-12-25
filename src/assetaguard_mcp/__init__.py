@@ -5,7 +5,7 @@ from .client import AssetaGuardMcpClient, AssetaGuardMcpError, resolve_mcp_url
 from .local_store import LocalLedgerStore
 from .server import McpStdioBridgeServer
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "__version__",

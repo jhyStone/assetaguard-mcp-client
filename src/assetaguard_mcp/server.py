@@ -11,7 +11,7 @@ from .client import AssetaGuardMcpClient, AssetaGuardMcpError, DEFAULT_PROTOCOL_
 from .local_store import LocalLedgerStore
 
 SERVER_NAME = "assetaguard-mcp-client"
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.2.1"
 
 
 class McpStdioBridgeServer:
