@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "assetaguard-mcp-client"
-version = "0.2.1"
-description = "Runnable open-source 32-tool read-only MCP server for UHF RFID fixed asset management (local JSON/demo ledger engine + licensed AssetaGuard on-premises adapter)."
+version = "0.2.2"
+description = "Runnable open-source 32-tool read-only MCP server for AssetaGuard (China domestic & bilingual zh-CN/en-US AI-native UHF RFID fixed asset management platform with Android handheld voice inventory and Docker on-prem buyout)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

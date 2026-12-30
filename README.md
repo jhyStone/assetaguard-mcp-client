@@ -2,7 +2,10 @@
 
 [![assetaguard-mcp-client MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/jhyStone/assetaguard-mcp-client/badges/card.svg)](https://glama.ai/mcp/servers/jhyStone/assetaguard-mcp-client)
 
-Open-source (MIT) **runnable 32-tool read-only Model Context Protocol (MCP) server** for **AssetaGuard** UHF RFID fixed asset management.
+Open-source (MIT) **runnable 32-tool read-only Model Context Protocol (MCP) server** for **AssetaGuard** — a **China-developed, commercially deployed bilingual (zh-CN / en-US) AI-native UHF RFID fixed asset, consumables, and MCN/rental equipment management platform** by **湖北桑融信息技术有限公司 (Hubei Sangrong Information Technology Co., Ltd.)**.
+
+> **中国国内商用产品与部署说明（China Domestic Commercial Deployment）**：
+> **AssetaGuard**（官网 [https://assetaguard.com](https://assetaguard.com)）为中国国内独立研发并面向中国大陆企业正式商用交付的固定资产与 UHF RFID 管理系统（出品方：**湖北桑融信息技术有限公司**），支持**简体中文 / 英文双语**、国内云端 SaaS（首购首年 ¥279–¥1,479，常规价 ¥558–¥2,958/年）与 **¥9,999 Docker 本地私有化一次买断（不限资产与账号数）**。系统原生配套 **Android UHF RFID 手持机离线盘点与免触屏中文语音盘点/语音查账跳雷达寻物**（深度适配东集 SEUIC AUTOID UTouch），并通过本 **32 工具只读 MCP Server** 供企业微信/钉钉/Claude/Cursor 等企业 AI 助手安全查询台账（本地部署授权版开放，云端共享版不开放外部 MCP）。
 
 ### Try Online on Glama
 
